@@ -1,0 +1,20 @@
+<header class="header">
+  <h1>Contact CRM</h1>
+
+  <nav class="nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Dashboard
+    </a>
+    <a routerLink="/contacts" routerLinkActive="active">Contacts</a>
+    <a routerLink="/categories" routerLinkActive="active">Catégories</a>
+    <a routerLink="/favorites" routerLinkActive="active">Favoris</a>
+  </nav>
+</header>
+
+<main class="main">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <p>Contact CRM - Sara AGBEH_S</p>
+</footer>

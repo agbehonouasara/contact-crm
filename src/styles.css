@@ -1,0 +1,533 @@
+/* ========== 1. Les couleurs et les polices (change-les ici, tout le site suit) ========== */
+:root {
+  --cream: #fff6e5; /* crème de la page */
+  --stripe-cream: #f9f1de; /* crème des rayures du fond */
+  --burgundy: #7b1a2f; /* bordeaux */
+  --burgundy-dark: #5c1222; /* bordeaux foncé (survol) */
+  --blue: #b9cfe9; /* bleu clair */
+  --ink: #4a1624; /* couleur du texte */
+  --crimson: #b4132f; /* rouge de la suppression */
+
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-text: 'DM Sans', Arial, sans-serif;
+}
+
+/* ========== 2. La base de la page ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  /* rayures verticales bleu clair et crème */
+  background: repeating-linear-gradient(90deg, var(--blue) 0 28px, var(--stripe-cream) 28px 56px);
+}
+
+a {
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+h2 {
+  display: inline-block;
+  margin: 0 0 20px;
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--burgundy);
+}
+
+/* la petite pilule à côté des titres (comme « курс » ou « инфо ») */
+h2::after {
+  content: 'crm';
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 12px;
+  vertical-align: middle;
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--burgundy);
+  background: white;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 999px;
+  transform: rotate(-4deg);
+}
+
+h3 {
+  margin: 24px 0 8px;
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--burgundy);
+}
+
+/* ========== 3. Le header ========== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 40px;
+  background: var(--cream);
+  border-bottom: 2px solid var(--burgundy);
+  box-shadow: 0 6px 18px rgba(92, 18, 34, 0.15);
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--burgundy);
+}
+
+/* ========== 4. Le menu (la page actuelle = pilule bordeaux) ========== */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav a {
+  padding: 8px 18px;
+  color: var(--burgundy);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+}
+
+.nav a:hover {
+  border-color: var(--burgundy);
+}
+
+.nav a.active {
+  background: var(--burgundy);
+  color: var(--cream);
+  font-weight: 700;
+}
+
+/* ========== 5. La page = une grande carte crème ========== */
+.main {
+  position: relative;
+  width: calc(100% - 32px);
+  max-width: 1000px;
+  min-height: 65vh;
+  margin: 40px auto;
+  padding: 56px 40px 48px;
+  background: var(--cream);
+  border: 2px solid var(--burgundy);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(92, 18, 34, 0.2);
+}
+
+/* la bande rayée bleue et blanche en haut de la carte */
+.main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: repeating-linear-gradient(90deg, var(--blue) 0 14px, white 14px 28px);
+  border-radius: 18px 18px 0 0;
+}
+
+/* ========== 6. Le footer ========== */
+.footer {
+  margin-top: 48px;
+  padding: 20px;
+  text-align: center;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ========== 7. Les titres de page et les boutons ========== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.page-header h2 {
+  margin: 0;
+}
+
+/* le bouton principal : une pilule bordeaux, comme « Explore My Work » */
+.button,
+button {
+  display: inline-block;
+  padding: 10px 22px;
+  background: var(--burgundy);
+  color: var(--cream);
+  border: 2px solid var(--burgundy);
+  border-radius: 999px;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+button:hover {
+  background: var(--burgundy-dark);
+  border-color: var(--burgundy-dark);
+}
+
+/* le bouton de suppression : blanc avec un contour rouge */
+button.danger {
+  background: white;
+  color: var(--crimson);
+  border-color: var(--crimson);
+}
+
+button.danger:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: white;
+}
+
+/* l'étoile des favoris : pas de fond, juste l'étoile */
+.icon-button {
+  padding: 0 6px;
+  background: transparent;
+  border: none;
+  color: var(--burgundy);
+  font-size: 1.5rem;
+}
+
+.icon-button:hover {
+  background: transparent;
+  color: var(--burgundy-dark);
+  transform: scale(1.2);
+}
+
+/* les liens secondaires : des pilules blanches à contour bordeaux */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.actions a:not(.button) {
+  padding: 6px 16px;
+  background: white;
+  color: var(--burgundy);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 999px;
+}
+
+.actions a:not(.button):hover {
+  background: var(--blue);
+}
+
+/* ========== 8. Les cartes contact ========== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  padding: 20px;
+  background: white;
+  border: 2px solid var(--burgundy);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(92, 18, 34, 0.12);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(92, 18, 34, 0.2);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.card h3 a {
+  text-decoration: none;
+}
+
+.card p {
+  margin: 6px 0;
+  font-size: 0.9rem;
+}
+
+/* la catégorie = une étiquette colorée avec un coin plat */
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 14px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 12px 12px 12px 2px;
+}
+
+/* ========== 9. Les filtres (une bande rayée bleue et blanche) ========== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px 20px;
+  background: repeating-linear-gradient(90deg, var(--blue) 0 24px, white 24px 48px);
+  border: 2px solid var(--burgundy);
+  border-radius: 16px;
+}
+
+.filters label {
+  padding: 4px 12px;
+  background: white;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+/* ========== 10. Les formulaires ========== */
+input,
+select,
+textarea {
+  padding: 10px 14px;
+  background: white;
+  color: var(--ink);
+  border: 1.5px solid var(--burgundy);
+  border-radius: 12px;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  accent-color: var(--burgundy);
+}
+
+input[type='color'] {
+  width: 80px;
+  height: 44px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 480px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+/* ========== 11. Les messages (étiquettes cousues, avec des pointillés) ========== */
+.error {
+  display: inline-block;
+  padding: 4px 14px;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 0.85rem;
+  border: 2px dashed rgba(255, 246, 229, 0.85);
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px var(--burgundy);
+  transform: rotate(-1deg);
+}
+
+.empty {
+  display: inline-block;
+  padding: 14px 20px;
+  background: var(--blue);
+  color: var(--burgundy);
+  font-weight: 500;
+  border: 2px dashed white;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px var(--blue);
+  transform: rotate(-1deg);
+}
+
+/* ========== 12. Le dashboard (bordeaux, blanc, bleu) ========== */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 28px 0;
+}
+
+.stat {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 2px solid var(--burgundy);
+  border-radius: 8px 36px 8px 36px;
+}
+
+.stat:nth-child(1) {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.stat:nth-child(2) {
+  background: white;
+  color: var(--burgundy);
+}
+
+.stat:nth-child(3) {
+  background: var(--blue);
+  color: var(--burgundy);
+}
+
+.stat-number {
+  font-family: var(--font-title);
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ========== 13. Les catégories (liste numérotée 01, 02, 03) ========== */
+.color-dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--burgundy);
+}
+
+.category-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: category;
+}
+
+.category-list li {
+  counter-increment: category;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 14px 20px;
+  border: 2px solid var(--burgundy);
+  border-radius: 8px 28px 8px 28px;
+}
+
+/* les lignes alternent : bordeaux, blanc, bleu */
+.category-list li:nth-child(3n + 1) {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.category-list li:nth-child(3n + 2) {
+  background: white;
+}
+
+.category-list li:nth-child(3n) {
+  background: var(--blue);
+}
+
+.category-list li:nth-child(3n + 1) a {
+  color: var(--cream);
+}
+
+/* le numéro 01, 02... ajouté automatiquement */
+.category-list li::before {
+  content: counter(category, decimal-leading-zero);
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.category-list a {
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.category-list li button {
+  margin-left: auto;
+}
+
+.simple-list {
+  list-style: none;
+  padding: 0;
+}
+
+.simple-list li {
+  padding: 10px 0;
+  border-bottom: 1.5px dotted var(--burgundy);
+}
+
+/* ========== 14. La fiche d'un contact (papier quadrillé) ========== */
+.detail {
+  padding: 28px;
+  background-color: white;
+  background-image:
+    linear-gradient(rgba(123, 26, 47, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123, 26, 47, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 2px solid var(--burgundy);
+  border-radius: 18px;
+}
+
+.detail dt {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.detail dd {
+  margin: 2px 0 0;
+}
